@@ -36,6 +36,8 @@
     <!-- Scroll-driven hero: particles morph sphere -> ring -> helix -> ET -->
     <section class="hero" aria-label="Introduction">
       <div class="hero-stage">
+        <!-- Higgsfield-generated layer: set data-src (and data-src-mobile, poster) to enable -->
+        <video class="hero-video" data-mode="scrub" muted playsinline preload="none" aria-hidden="true"></video>
         <canvas id="hero-canvas" aria-hidden="true"></canvas>
         <div class="hero-vignette" aria-hidden="true"></div>
 
@@ -231,6 +233,7 @@
 
   <script src="assets/js/site.js?v=8" defer></script>
   <script src="assets/js/hero.js?v=8" defer></script>
+  <script src="assets/js/hero-video.js?v=1" defer></script>
   <script src="assets/js/index.js?v=8" defer></script>
 </body>
 </html>

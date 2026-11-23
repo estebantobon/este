@@ -195,6 +195,13 @@ body.leaving { opacity: 0; transition: opacity .35s ease; }
 .hero { position: relative; height: 520vh; }
 .hero-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero-video {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  display: none; opacity: 0; transition: opacity 1.2s var(--ease-out);
+}
+.hero.has-video .hero-video { display: block; }
+.hero.has-video .hero-video[poster], .hero.video-ready .hero-video { opacity: 1; }
+.hero.video-ready canvas { opacity: .35; transition: opacity 1.2s var(--ease-out); }
 .hero-vignette {
   position: absolute; inset: 0; pointer-events: none;
   background:
