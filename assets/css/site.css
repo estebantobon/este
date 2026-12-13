@@ -567,5 +567,7 @@ body.leaving { opacity: 0; transition: opacity .35s ease; }
 }
 @media (min-width: 641px) and (max-width: 960px) {
   .card.card-lead .card-art { aspect-ratio: 2 / 1; }
-  .card.card-lead ~ .card:last-child { grid-column: span 6; }
+  .card.card-lead ~ .card:last-child:nth-child(odd) { grid-column: span 6; }
+  .card.card-lead ~ .card:last-child:nth-child(even) { grid-column: span 12; }
+  .card.card-lead ~ .card:last-child:nth-child(even) .card-art { aspect-ratio: 2 / 1; }
 }
