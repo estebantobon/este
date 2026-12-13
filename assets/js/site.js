@@ -1,9 +1,8 @@
 /* Shared behaviour for every page: pill nav, scroll reveal, parallax,
-   cursor glow, card spotlight/tilt, page transitions. No dependencies. */
+   card tilt. Page transitions are CSS. No dependencies. */
 (() => {
   const reduced = document.documentElement.classList.contains('reduce-motion');
   const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
-  const root = document.documentElement;
 
   /* ---- Pill nav: slide the highlight to the active or hovered link ---- */
   const links = [...document.querySelectorAll('.nav-links a')];
@@ -23,20 +22,6 @@
     document.querySelector('.nav-links')?.addEventListener('mouseleave', () => moveTo(current));
     addEventListener('resize', () => moveTo(current));
     document.fonts?.ready.then(() => moveTo(current));
-  }
-
-  /* ---- Page transitions: fade out before following an internal link ---- */
-  if (!reduced) {
-    document.addEventListener('click', e => {
-      const a = e.target.closest('a');
-      if (!a || a.target || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
-      const url = new URL(a.href, location.href);
-      if (url.origin !== location.origin || url.pathname === location.pathname) return;
-      e.preventDefault();
-      document.body.classList.add('leaving');
-      setTimeout(() => (location.href = url.href), 320);
-    });
-    addEventListener('pageshow', e => e.persisted && document.body.classList.remove('leaving'));
   }
 
   /* ---- Fade-in on scroll ---- */
@@ -102,30 +87,12 @@
   addEventListener('resize', onScroll);
   onScroll();
 
-  /* ---- Cursor glow + card spotlight/tilt (fine pointers only) ---- */
+  /* ---- Card tilt (fine pointers only) ---- */
   if (finePointer && !reduced) {
-    const glow = document.createElement('div');
-    glow.className = 'glow';
-    glow.setAttribute('aria-hidden', 'true');
-    document.body.prepend(glow);
-    let gx = innerWidth / 2, gy = innerHeight / 2, tx = gx, ty = gy;
-    addEventListener('pointermove', e => {
-      tx = e.clientX; ty = e.clientY;
-      root.classList.add('has-pointer');
-    }, { passive: true });
-    const loop = () => {
-      gx += (tx - gx) * 0.12; gy += (ty - gy) * 0.12;
-      glow.style.transform = `translate3d(${gx}px, ${gy}px, 0)`;
-      requestAnimationFrame(loop);
-    };
-    loop();
-
-    document.querySelectorAll('.card, .tile').forEach(card => {
+    document.querySelectorAll('.card').forEach(card => {
       card.addEventListener('pointermove', e => {
         const r = card.getBoundingClientRect();
         const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-        card.style.setProperty('--mx', x * 100 + '%');
-        card.style.setProperty('--my', y * 100 + '%');
         card.style.transform = `perspective(900px) rotateX(${(0.5 - y) * 5}deg) rotateY(${(x - 0.5) * 6}deg) translateY(-4px)`;
       });
       card.addEventListener('pointerleave', () => { card.style.transform = ''; });

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Play · Esteban Tobón</title>
-  <meta name="description" content="Health and biotech research synthesized with NotebookLM and Gemini, turned into visual explainers.">
+  <meta name="description" content="Film, living 3D, motion systems, generated images and research by Esteban Tobón.">
   <meta name="theme-color" content="#0E0E0E">
   <meta property="og:title" content="Play · Esteban Tobón">
   <meta property="og:type" content="website">
@@ -15,8 +15,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('motion')==='off')document.documentElement.classList.add('reduce-motion')}catch(e){}</script>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/css/site.css?v=8">
-  <link rel="stylesheet" href="assets/director/director.css?v=8">
+  <link rel="stylesheet" href="assets/css/site.css?v=9">
+  <script type="speculationrules">{"prerender":[{"where":{"href_matches":["/","/play","/me"]},"eagerness":"moderate"}]}</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -25,169 +25,106 @@
   <nav class="nav" aria-label="Primary">
     <ul class="nav-links">
       <li class="nav-pill" aria-hidden="true"></li>
-      <li><a href="./">Index</a></li>
-      <li><a href="play.html" aria-current="page">Play</a></li>
-      <li><a href="me.html">Me</a></li>
+      <li><a href="/">Index</a></li>
+      <li><a href="/play" aria-current="page">Play</a></li>
+      <li><a href="/me">Me</a></li>
     </ul>
   </nav>
 
   <main id="main">
     <header class="page-hero">
-      <div class="orb orb-a" data-speed="-0.25" aria-hidden="true"></div>
-      <div class="orb orb-b" data-speed="0.15" aria-hidden="true"></div>
-      <div class="orb orb-c" data-speed="-0.4" aria-hidden="true"></div>
+      <div class="orb orb-a" aria-hidden="true"></div>
+      <div class="orb orb-b" aria-hidden="true"></div>
       <div class="wrap">
         <p class="eyebrow reveal"><span class="dot"></span>&nbsp; Play</p>
-        <h1 class="display reveal" style="--i:1;margin-top:18px">Research,<br><span class="grad-text">made visible.</span></h1>
-        <p class="lead reveal" style="--i:2;margin-top:28px">Health and biotech research I've synthesized with NotebookLM and Gemini into visual explainers, covering peptide science, endocrinology and metabolic health.</p>
+        <h1 class="display reveal" style="--i:1;margin-top:18px">Things<br><span class="grad-text">I've made.</span></h1>
+        <p class="lead reveal" style="--i:2;margin-top:28px">Film, living 3D, motion systems, images and research. Some of it shipped. Some of it is me finding out what's possible.</p>
       </div>
     </header>
 
-    <section class="section" style="padding-top:0" aria-labelledby="feat-h">
-      <div class="wrap feature">
-        <div class="feature-video reveal">
-          <video src="assets/media/peptide-balance-retatrutide.mp4" poster="assets/media/peptide-balance-retatrutide-poster.jpg" controls muted playsinline preload="metadata" aria-label="Peptide Balance retatrutide explainer video"></video>
+    <section class="section" style="padding-top:0" aria-label="Selected pieces">
+      <div class="wrap wall">
+        <button class="piece span-8 reveal" type="button" data-video="assets/media/medellin-to-nyc.mp4" data-poster="assets/media/medellin-to-nyc-poster.webp" data-title="Medellín to New York" data-desc="An autobiographical short film made with generative video.">
+          <span class="piece-art" style="--ar:16 / 9">
+            <img src="assets/media/medellin-to-nyc-poster.webp" alt="Night sky over a lit tent and campfire, a still from the film" width="1280" height="720" fetchpriority="high" decoding="async">
+            <video data-src="assets/media/medellin-to-nyc-loop.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+            <span class="piece-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>Watch, 1:42</span>
+          </span>
+          <span class="piece-copy"><b>Medellín to New York</b><span>My story as a short film, made with generative video from the first frame to the last.</span></span>
+        </button>
+
+        <a class="piece span-4 fill reveal" style="--i:1" href="https://anatomy.fit" target="_blank" rel="noopener">
+          <span class="piece-art">
+            <img src="assets/media/anatomy-poster.webp" alt="A 3D human heart with its arteries and veins" width="720" height="800" decoding="async">
+            <video data-src="assets/media/anatomy-loop.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+          </span>
+          <span class="piece-copy"><b>Anatomy</b><span>A living 3D body in the browser, with 150 lessons and a heartbeat you can speed up.</span></span>
+        </a>
+
+        <a class="piece span-4 fill reveal" href="https://github.com/estebantobon/motion-studio" target="_blank" rel="noopener">
+          <span class="piece-art">
+            <img src="assets/media/showreel-poster.webp" alt="A bar chart building in the Motion Studio reel" width="864" height="1080" loading="lazy" decoding="async">
+            <video data-src="assets/media/showreel-loop.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+          </span>
+          <span class="piece-copy"><b>Motion Studio</b><span>Open-source Claude skills that turn one line into a finished motion graphic.</span></span>
+        </a>
+
+        <button class="piece span-8 reveal" style="--i:1" type="button" data-video="assets/media/peptide-balance-retatrutide.mp4" data-poster="assets/media/peptide-balance-retatrutide-poster.jpg" data-title="Retatrutide, explained" data-desc="A 40-second product story for Peptide Balance, built from published research.">
+          <span class="piece-art" style="--ar:16 / 9">
+            <img src="assets/media/peptide-balance-retatrutide-poster.jpg" alt="Title frame of the retatrutide explainer" loading="lazy" decoding="async">
+            <video data-src="assets/media/retatrutide-loop.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+            <span class="piece-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>Watch, 0:40</span>
+          </span>
+          <span class="piece-copy"><b>Retatrutide, explained</b><span>Published research turned into a 40-second product story for Peptide Balance.</span></span>
+        </button>
+      </div>
+    </section>
+
+    <section class="section" id="lab" style="padding-top:0" aria-labelledby="lab-h" hidden>
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="lab-h" class="h2">Image <span class="grad-text">lab.</span></h2>
+          <p class="muted" style="max-width:34ch;margin:0">Whatever I'm generating lately. New pieces land here on their own.</p>
         </div>
-        <div class="feature-copy">
-          <p class="eyebrow reveal">Featured · Peptide Balance</p>
-          <h2 id="feat-h" class="h2 reveal" style="--i:1;margin-top:16px">From research<br><span class="grad-text">to product story.</span></h2>
-          <p class="lead reveal" style="--i:2;margin-top:20px">A 40-second explainer for Peptide Balance that turns the published research on retatrutide into a clear product story.</p>
-          <div class="links-row reveal" style="--i:3">
-            <a class="btn" href="https://peptidebalance.com" target="_blank" rel="noopener">peptidebalance.com</a>
-          </div>
+        <div class="lab-wall"></div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0" aria-labelledby="inside-h">
+      <div class="wrap inside reveal">
+        <div>
+          <h2 id="inside-h" class="h2">The work I<br><span class="grad-text">can't show.</span></h2>
+          <p class="lead" style="margin-top:22px">My biggest builds this year live inside JPMorganChase. No screenshots, but this is what they do.</p>
         </div>
+        <dl>
+          <div><dt>Brand Auditor</dt><dd>A Figma plugin with an agent that checks designs against approved brand guidelines, without leaving the file.</dd></div>
+          <div><dt>A prototyping team</dt><dd>I lead four people who turn loose AI ideas into demos and tools that brand and marketing can actually try.</dd></div>
+          <div><dt>New tools, tested first</dt><dd>I run the sandbox testing for AI tools coming into the company, across voice, video and image.</dd></div>
+          <div><dt>From prototype to live</dt><dd>I own the partnership with Marketing Technology, the team that takes our prototypes into production.</dd></div>
+        </dl>
       </div>
     </section>
 
     <section class="section" style="padding-top:0" aria-labelledby="gal-h">
       <div class="wrap">
         <div class="section-head">
-          <div>
-            <p class="eyebrow reveal"><span class="dot"></span>&nbsp; Research</p>
-            <h2 id="gal-h" class="h2 reveal" style="--i:1;margin-top:16px">Gemini Notebook<br><span class="grad-text">Research.</span></h2>
-          </div>
-          <p class="muted reveal" style="--i:2;max-width:34ch;margin:0">Nine visual explainers on peptide science, endocrinology and metabolic health.</p>
+          <h2 id="gal-h" class="h2 reveal">Research,<br><span class="grad-text">made visible.</span></h2>
+          <p class="muted reveal" style="--i:1;max-width:34ch;margin:0">Nine explainers on peptides, hormones and metabolism, made with NotebookLM and Gemini.</p>
         </div>
-        <div class="filters reveal" role="group" aria-label="Filter gallery">
-          <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
-          <button class="chip" type="button" data-filter="peptides" aria-pressed="false">Peptides &amp; therapeutics</button>
-          <button class="chip" type="button" data-filter="hormones" aria-pressed="false">Endocrinology</button>
-          <button class="chip" type="button" data-filter="metabolism" aria-pressed="false">Metabolic health</button>
-        </div>
-        <p class="sr-only" aria-live="polite" id="filter-status"></p>
-
-        <div class="gallery">
-          <button class="tile reveal" type="button" data-cat="metabolism" style="--ar:1 / 1;--i:0" data-title="Retatrutide: a metabolic reset" data-desc="Metabolic health · How the investigational triple agonist acts on appetite and metabolism, and what the phase 2 trial reported.">
-            <div class="tile-art"><img src="assets/play/retatrutide-system-reset-en.webp" alt="NotebookLM infographic: Retatrutide: a metabolic reset" loading="lazy" decoding="async"></div>
-            <div class="tile-meta"><b>Retatrutide: a metabolic reset</b><span>Metabolic health</span></div>
-          </button>
-          <button class="tile reveal" type="button" data-cat="peptides" style="--ar:16 / 9;--i:1" data-title="GHK-Cu: evidence and claims" data-desc="Peptides &amp; therapeutics · The copper peptide studied for skin repair, separating published evidence from marketing claims.">
-            <div class="tile-art"><img src="assets/play/ghk-cu-science-vs-hype.webp" alt="NotebookLM infographic: GHK-Cu: evidence and claims" loading="lazy" decoding="async"></div>
-            <div class="tile-meta"><b>GHK-Cu: evidence and claims</b><span>Peptides &amp; therapeutics</span></div>
-          </button>
-          <button class="tile reveal" type="button" data-cat="hormones" style="--ar:16 / 9;--i:2" data-title="Growth hormone: facts and myths" data-desc="Endocrinology · The role of growth hormone in adults, and which common claims the research supports.">
-            <div class="tile-art"><img src="assets/play/growth-hormone-facts-myths.webp" alt="NotebookLM infographic: Growth hormone: facts and myths" loading="lazy" decoding="async"></div>
-            <div class="tile-meta"><b>Growth hormone: facts and myths</b><span>Endocrinology</span></div>
-          </button>
-          <button class="tile reveal" type="button" data-cat="peptides" style="--ar:16 / 9;--i:0" data-title="Peptides and cardiovascular health" data-desc="Peptides &amp; therapeutics · Peptides under study for heart health, and where the research currently stands.">
-            <div class="tile-art"><img src="assets/play/beyond-cholesterol-peptides-heart.webp" alt="NotebookLM infographic: Peptides and cardiovascular health" loading="lazy" decoding="async"></div>
-            <div class="tile-meta"><b>Peptides and cardiovascular health</b><span>Peptides &amp; therapeutics</span></div>
-          </button>
-          <button class="tile reveal" type="button" data-cat="hormones" style="--ar:16 / 9;--i:1" data-title="Estradiol on testosterone therapy" data-desc="Endocrinology · Why estradiol matters during testosterone replacement therapy and how it is monitored.">
-            <div class="tile-art"><img src="assets/play/trt-estrogen-blueprint.webp" alt="NotebookLM infographic: Estradiol on testosterone therapy" loading="lazy" decoding="async"></div>
-            <div class="tile-meta"><b>Estradiol on testosterone therapy</b><span>Endocrinology</span></div>
-          </button>
-          <button class="tile reveal" type="button" data-cat="metabolism" style="--ar:1 / 1;--i:2" data-title="Regional fat loss" data-desc="Metabolic health · The physiology behind regional fat loss and the factors that influence it.">
-            <div class="tile-art"><img src="assets/play/stubborn-fat-advanced-guide.webp" alt="NotebookLM infographic: Regional fat loss" loading="lazy" decoding="async"></div>
-            <div class="tile-meta"><b>Regional fat loss</b><span>Metabolic health</span></div>
-          </button>
-          <button class="tile reveal" type="button" data-cat="peptides" style="--ar:16 / 9;--i:0" data-title="Tadalafil: a clinical overview" data-desc="Peptides &amp; therapeutics · A PDE5 inhibitor’s vascular effects, its approved uses, and areas of ongoing research.">
-            <div class="tile-art"><img src="assets/play/tadalafil-deep-dive.webp" alt="NotebookLM infographic: Tadalafil: a clinical overview" loading="lazy" decoding="async"></div>
-            <div class="tile-meta"><b>Tadalafil: a clinical overview</b><span>Peptides &amp; therapeutics</span></div>
-          </button>
-          <button class="tile reveal" type="button" data-cat="hormones" style="--ar:16 / 9;--i:1" data-title="Managing estradiol on TRT" data-desc="Endocrinology · Keeping estradiol in a healthy range during testosterone therapy.">
-            <div class="tile-art"><img src="assets/play/estrogen-control-on-trt.webp" alt="NotebookLM infographic: Managing estradiol on TRT" loading="lazy" decoding="async"></div>
-            <div class="tile-meta"><b>Managing estradiol on TRT</b><span>Endocrinology</span></div>
-          </button>
-          <button class="tile reveal" type="button" data-cat="hormones" style="--ar:16 / 9;--i:2" data-title="A holistic approach to TRT" data-desc="Endocrinology · Labs, lifestyle and clinical monitoring before and during therapy.">
-            <div class="tile-art"><img src="assets/play/holistic-trt-roadmap.webp" alt="NotebookLM infographic: A holistic approach to TRT" loading="lazy" decoding="async"></div>
-            <div class="tile-meta"><b>A holistic approach to TRT</b><span>Endocrinology</span></div>
-          </button>
-        </div>
-        <p class="placeholder-note">Educational summaries of published research and expert discussion. Not medical advice.</p>
       </div>
+      <div class="strip" tabindex="0" role="group" aria-label="Research explainers, scroll sideways">
+        <button class="strip-tile" type="button" data-set="research" data-full="assets/play/retatrutide-system-reset-en.webp" data-title="Retatrutide: a metabolic reset" data-desc="Metabolic health · How the investigational triple agonist acts on appetite and metabolism, and what the phase 2 trial reported."><img src="assets/play/thumbs/retatrutide-system-reset-en.webp" alt="NotebookLM infographic: Retatrutide: a metabolic reset" width="760" height="760" loading="lazy" decoding="async"><span>Retatrutide: a metabolic reset</span></button>
+        <button class="strip-tile" type="button" data-set="research" data-full="assets/play/ghk-cu-science-vs-hype.webp" data-title="GHK-Cu: evidence and claims" data-desc="Peptides &amp; therapeutics · The copper peptide studied for skin repair, separating published evidence from marketing claims."><img src="assets/play/thumbs/ghk-cu-science-vs-hype.webp" alt="NotebookLM infographic: GHK-Cu: evidence and claims" width="760" height="424" loading="lazy" decoding="async"><span>GHK-Cu: evidence and claims</span></button>
+        <button class="strip-tile" type="button" data-set="research" data-full="assets/play/growth-hormone-facts-myths.webp" data-title="Growth hormone: facts and myths" data-desc="Endocrinology · The role of growth hormone in adults, and which common claims the research supports."><img src="assets/play/thumbs/growth-hormone-facts-myths.webp" alt="NotebookLM infographic: Growth hormone: facts and myths" width="760" height="424" loading="lazy" decoding="async"><span>Growth hormone: facts and myths</span></button>
+        <button class="strip-tile" type="button" data-set="research" data-full="assets/play/beyond-cholesterol-peptides-heart.webp" data-title="Peptides and cardiovascular health" data-desc="Peptides &amp; therapeutics · Peptides under study for heart health, and where the research currently stands."><img src="assets/play/thumbs/beyond-cholesterol-peptides-heart.webp" alt="NotebookLM infographic: Peptides and cardiovascular health" width="760" height="424" loading="lazy" decoding="async"><span>Peptides and cardiovascular health</span></button>
+        <button class="strip-tile" type="button" data-set="research" data-full="assets/play/trt-estrogen-blueprint.webp" data-title="Estradiol on testosterone therapy" data-desc="Endocrinology · Why estradiol matters during testosterone replacement therapy and how it is monitored."><img src="assets/play/thumbs/trt-estrogen-blueprint.webp" alt="NotebookLM infographic: Estradiol on testosterone therapy" width="760" height="424" loading="lazy" decoding="async"><span>Estradiol on testosterone therapy</span></button>
+        <button class="strip-tile" type="button" data-set="research" data-full="assets/play/stubborn-fat-advanced-guide.webp" data-title="Regional fat loss" data-desc="Metabolic health · The physiology behind regional fat loss and the factors that influence it."><img src="assets/play/thumbs/stubborn-fat-advanced-guide.webp" alt="NotebookLM infographic: Regional fat loss" width="760" height="760" loading="lazy" decoding="async"><span>Regional fat loss</span></button>
+        <button class="strip-tile" type="button" data-set="research" data-full="assets/play/tadalafil-deep-dive.webp" data-title="Tadalafil: a clinical overview" data-desc="Peptides &amp; therapeutics · A PDE5 inhibitor’s vascular effects, its approved uses, and areas of ongoing research."><img src="assets/play/thumbs/tadalafil-deep-dive.webp" alt="NotebookLM infographic: Tadalafil: a clinical overview" width="760" height="424" loading="lazy" decoding="async"><span>Tadalafil: a clinical overview</span></button>
+        <button class="strip-tile" type="button" data-set="research" data-full="assets/play/estrogen-control-on-trt.webp" data-title="Managing estradiol on TRT" data-desc="Endocrinology · Keeping estradiol in a healthy range during testosterone therapy."><img src="assets/play/thumbs/estrogen-control-on-trt.webp" alt="NotebookLM infographic: Managing estradiol on TRT" width="760" height="424" loading="lazy" decoding="async"><span>Managing estradiol on TRT</span></button>
+        <button class="strip-tile" type="button" data-set="research" data-full="assets/play/holistic-trt-roadmap.webp" data-title="A holistic approach to TRT" data-desc="Endocrinology · Labs, lifestyle and clinical monitoring before and during therapy."><img src="assets/play/thumbs/holistic-trt-roadmap.webp" alt="NotebookLM infographic: A holistic approach to TRT" width="760" height="424" loading="lazy" decoding="async"><span>A holistic approach to TRT</span></button>
+      </div>
+      <div class="wrap"><p class="fine">Educational summaries of published research and expert discussion. Not medical advice.</p></div>
     </section>
-
-    <div class="section" style="padding-top:0">
-      <div class="wrap">
-      <section class="btm" id="brief-to-motion" aria-labelledby="btm-h">
-        <header class="btm-head">
-          <p class="btm-eyebrow"><span class="btm-live-dot" aria-hidden="true"></span>Play · Live experiment</p>
-          <h2 class="btm-title" id="btm-h">Brief to Motion</h2>
-          <p class="btm-lead">Describe a scene in one sentence. Claude writes the shot list, and an engine I built turns that plan into motion and an original score, live in your browser.</p>
-        </header>
-
-        <div class="btm-grid">
-          <div class="btm-stage-wrap">
-            <div class="btm-stage">
-              <canvas id="btm-canvas" role="img" aria-label="Animated title sequence"></canvas>
-              <div class="btm-hud" aria-hidden="true">
-                <span class="btm-chip" id="btm-shot">Demo reel</span>
-                <span class="btm-chip" id="btm-tempo">96 BPM</span>
-              </div>
-              <div class="btm-stage-btns">
-                <button class="btm-icon" id="btm-replay" type="button" aria-label="Replay">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg>
-                </button>
-                <button class="btm-icon" id="btm-sound" type="button" aria-label="Turn sound off" aria-pressed="true">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="btm-wave" d="M15.5 9a4 4 0 0 1 0 6"/><path class="btm-wave" d="M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="btm-x" d="M16 9.5l5 5M21 9.5l-5 5" style="display:none"/></svg>
-                </button>
-              </div>
-              <div class="btm-progress" id="btm-progress"></div>
-            </div>
-
-            <form class="btm-form" id="btm-form" autocomplete="off">
-              <label class="sr" for="btm-brief">Your brief</label>
-              <input class="btm-input" id="btm-brief" name="brief" maxlength="160" placeholder="A calm launch film for a sleep app" required>
-              <button class="btm-go" id="btm-go" type="submit">Direct it</button>
-            </form>
-            <div class="btm-examples" aria-label="Example briefs">
-              <button class="btm-ex" type="button">Trailer for a quantum computing startup</button>
-              <button class="btm-ex" type="button">Calm intro for a wellness clinic</button>
-              <button class="btm-ex" type="button">Hype reel for a Friday night pickup league</button>
-              <button class="btm-ex" type="button">Year in review: 12 projects shipped</button>
-            </div>
-            <div class="btm-meta">
-              <span id="btm-quota"><strong>Live:</strong> 5 runs per visitor per day</span>
-              <span>Sound on. Best with headphones.</span>
-            </div>
-          </div>
-
-          <aside class="btm-desk" aria-labelledby="btm-desk-h">
-            <div class="btm-desk-top">
-              <h3 id="btm-desk-h">Director's desk</h3>
-              <span class="btm-source" id="btm-source">Demo plan</span>
-            </div>
-            <ol class="btm-steps" id="btm-steps">
-              <li class="btm-step is-done"><i></i>Read the brief</li>
-              <li class="btm-step is-done"><i></i>Choose mood and tempo</li>
-              <li class="btm-step is-done"><i></i>Block the shots</li>
-              <li class="btm-step is-done"><i></i>Score the sound</li>
-            </ol>
-            <pre class="btm-code" id="btm-code" aria-label="Scene plan JSON"></pre>
-            <p class="btm-notes" id="btm-notes" aria-live="polite"></p>
-          </aside>
-        </div>
-
-        <div class="btm-how">
-          <div><span>01</span><strong>Brief to plan</strong><p>Claude turns your sentence into a JSON shot list that follows a strict schema.</p></div>
-          <div><span>02</span><strong>Plan to motion</strong><p>A canvas engine renders seven shot types, cut on the beat.</p></div>
-          <div><span>03</span><strong>Plan to sound</strong><p>Web Audio synthesizes a score in the plan's key and tempo. No audio files.</p></div>
-          <div><span>04</span><strong>Guardrails</strong><p>Every plan is validated before it plays. Live runs are capped per visitor, with an offline director as backup.</p></div>
-        </div>
-      </section>
-      </div>
-    </div>
   </main>
 
   <dialog class="lightbox" aria-labelledby="lb-title">
@@ -206,15 +143,14 @@
     <div class="wrap">
       <span>© <span data-year>2026</span> Esteban Tobón</span>
       <ul>
-        <li><a href="./">Index</a></li><li><a href="play.html">Play</a></li><li><a href="me.html">Me</a></li>
+        <li><a href="/">Index</a></li><li><a href="/play">Play</a></li><li><a href="/me">Me</a></li>
         <li><a class="ico-link" href="https://github.com/estebantobon" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></li>
         <li><button class="motion-toggle" type="button" aria-pressed="false">Reduce motion</button></li>
       </ul>
     </div>
   </footer>
 
-  <script src="assets/js/site.js?v=8" defer></script>
-  <script src="assets/js/play.js?v=8" defer></script>
-  <script src="assets/director/director.js?v=8" defer></script>
+  <script src="assets/js/site.js?v=9" defer></script>
+  <script src="assets/js/play.js?v=9" defer></script>
 </body>
 </html>
