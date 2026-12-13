@@ -6,6 +6,7 @@ Personal site. Plain static HTML, CSS and JS, no build step. Deploys as-is on Ve
 |---|---|
 | Index: scroll-driven particle hero, featured Motion Studio, web projects | `index.html` |
 | Play: film, live 3D, motion, the Drive-fed image lab, internal work, research explainers | `play.html` |
+| Anatomy case study, with effort and before/after sliders | `anatomy.html` (shares `case.css` and `case.js`) |
 | Motion Studio case study, with a live rendering demo | `motion-studio.html`, `assets/css/case.css`, `assets/js/case.js` |
 | Me: photo, experience, toolkit, resume, links | `me.html` |
 

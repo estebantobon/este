@@ -64,6 +64,47 @@
 .case-limits li:first-child { border-top: 0; padding-top: 4px; }
 .case-limits b { color: var(--fg); font-weight: 600; }
 
+/* Anatomy */
+.anatomy .case-hero .display { font-size: clamp(54px, 9.4vw, 138px); }
+.anatomy .case-reel { aspect-ratio: 9 / 10; }
+.effort { display: block; margin-top: 18px; }
+.effort-say { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; font-size: 17px; }
+.effort-say b { font-size: 21px; font-weight: 600; letter-spacing: -.015em; }
+.effort-say span { color: var(--muted); font-variant-numeric: tabular-nums; }
+.effort input, .compare input { appearance: none; background: none; cursor: pointer; }
+.effort input { display: block; width: 100%; height: 44px; margin: 0; }
+.effort input::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(90deg, #4a1522, #b4283f 55%, #f3a9b7); }
+.effort input::-moz-range-track { height: 4px; border-radius: 2px; background: linear-gradient(90deg, #4a1522, #b4283f 55%, #f3a9b7); }
+.effort input::-webkit-slider-thumb { appearance: none; width: 24px; height: 24px; margin-top: -10px; border-radius: 50%; background: #f3a9b7; }
+.effort input::-moz-range-thumb { width: 24px; height: 24px; border: 0; border-radius: 50%; background: #f3a9b7; }
+
+.vitals { margin-top: clamp(36px, 5vw, 64px); overflow-x: auto; }
+.vitals table { width: 100%; min-width: 620px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.vitals th, .vitals td { padding: 18px 12px; text-align: right; font-weight: 600; font-size: clamp(22px, 2.5vw, 34px); letter-spacing: -.03em; }
+.vitals th { font-size: 17px; font-weight: 400; letter-spacing: 0; color: var(--muted); }
+.vitals tr > :first-child { text-align: left; padding-left: 0; }
+.vitals tr > :last-child { padding-right: 0; }
+.vitals tbody tr { border-top: 1px solid var(--line); }
+.vitals td:last-child { color: #f3a9b7; }
+
+.compare { position: relative; margin: clamp(36px, 5vw, 64px) 0 0; aspect-ratio: 16 / 10; border-radius: var(--radius); overflow: hidden; background: #1e1e1e; }
+.compare img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.compare-top { clip-path: inset(0 calc(100% - var(--at)) 0 0); }
+.compare i { position: absolute; top: 0; bottom: 0; left: var(--at); width: 2px; margin-left: -1px; background: #fff; pointer-events: none; }
+.compare i::after { content: ""; position: absolute; left: 50%; top: 50%; width: 52px; height: 52px; margin: -26px; border-radius: 50%; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230e0e0e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 7l-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E") center / 26px no-repeat; }
+.compare input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.compare:has(input:focus-visible) { outline: 2px solid var(--baby); outline-offset: 4px; }
+.compare-tag { position: absolute; bottom: 18px; padding: 7px 14px; border-radius: 999px; background: rgba(14,14,14,.78); font-size: 15px; font-weight: 500; pointer-events: none; }
+.compare-tag.l { left: 18px; } .compare-tag.r { right: 18px; }
+
+.trip { list-style: none; margin: clamp(36px, 5vw, 64px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.trip img { width: 100%; height: auto; border-radius: 18px; }
+.trip b { display: block; margin-top: 14px; font-size: 18px; font-weight: 600; }
+.trip span { font-size: 16px; color: var(--muted); }
+.case .bodies img { height: clamp(380px, 52vw, 620px); }
+.credits { max-width: 76ch; margin: 72px auto 0; line-height: 1.6; }
+.credits a { text-decoration: underline; text-underline-offset: 3px; }
+
 @media (max-width: 960px) {
   .case-hero, .case-split { grid-template-columns: 1fr; }
   .case-reel { max-width: 460px; }
@@ -78,4 +119,12 @@
   .case-steps .on { margin-inline: -12px; padding-inline: 70px 18px; }
   .case-steps .on::before { left: 12px; }
   .case-rules div { grid-template-columns: 1fr; gap: 6px; }
+}
+@media (max-width: 760px) {
+  .trip { grid-template-columns: 1fr 1fr; }
+  .compare { aspect-ratio: 4 / 5; }
+  .vitals table { min-width: 0; }
+  .vitals th, .vitals td { padding: 14px 5px; font-size: 20px; }
+  .vitals th { font-size: 13.5px; line-height: 1.3; }
+  .vitals tr > :first-child { width: 31%; }
 }

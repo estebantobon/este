@@ -1,4 +1,4 @@
-/* Motion Studio case study: the reel, and the out-of-order rendering demo. */
+/* Case studies: the lead video, Anatomy's effort and compare sliders, Motion Studio's rendering demo. */
 (() => {
   const reduced = document.documentElement.classList.contains('reduce-motion');
 
@@ -7,6 +7,25 @@
   if (reel && !reduced) new IntersectionObserver(([e]) => {
     if (e.isIntersecting) { if (!reel.src) reel.src = reel.dataset.src; reel.play().catch(() => {}); } else reel.pause();
   }, { threshold: 0.2 }).observe(reel);
+
+  /* ---- Anatomy: effort drives the heart. The clip holds four beats in 112 frames at 30fps. ---- */
+  const effort = document.querySelector('.effort');
+  if (effort && reel) {
+    const CLIP_BPM = 4 / (112 / 30) * 60, at = [0, 0.33, 0.66, 1], bpm = [54, 68, 108, 184], names = ['Asleep', 'Resting', 'Walking', 'Sprinting'];
+    const input = effort.querySelector('input'), name = effort.querySelector('b'), beats = effort.querySelector('.effort-say span');
+    const set = () => {
+      const e = +input.value; let i = 0; while (i < 2 && e > at[i + 1]) i++;
+      const b = Math.round(bpm[i] + (bpm[i + 1] - bpm[i]) * (e - at[i]) / (at[i + 1] - at[i]));
+      name.textContent = names[at.reduce((best, v, k) => (Math.abs(v - e) < Math.abs(at[best] - e) ? k : best), 0)];
+      beats.textContent = `${b} beats a minute`; input.setAttribute('aria-valuetext', `${name.textContent}, ${b} beats a minute`);
+      reel.defaultPlaybackRate = reel.playbackRate = b / CLIP_BPM;
+    };
+    // moving the slider is a clear request to see it move, even when the page started still
+    input.addEventListener('input', () => { set(); if (reel.paused) { if (!reel.src) reel.src = reel.dataset.src; reel.play().catch(() => {}); } }); reel.addEventListener('loadedmetadata', set); set();
+  }
+
+  /* ---- Before and after ---- */
+  document.querySelectorAll('.compare').forEach(c => c.querySelector('input').addEventListener('input', e => c.style.setProperty('--at', e.target.value + '%')));
 
   /* ---- Demo ----
      24 frames are shared between four "tabs" and drawn out of order.
