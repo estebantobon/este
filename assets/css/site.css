@@ -554,3 +554,18 @@ body.leaving { opacity: 0; transition: opacity .35s ease; }
   font-size: clamp(26px, 3.6vw, 48px); line-height: .95;
 }
 .card:hover .card-art .lockup img { transform: none; }
+
+/* ---------- Lead project: full width, art beside copy ---------- */
+.card.card-lead { grid-column: span 12; }
+@media (min-width: 961px) {
+  .card.card-lead { flex-direction: row; }
+  .card.card-lead .card-art { flex: 0 0 64%; aspect-ratio: 16 / 9; }
+  .card.card-lead .card-body { padding: 30px 34px 32px; }
+  .card.card-lead .h3 { margin-top: auto; font-size: clamp(34px, 3.6vw, 52px); letter-spacing: -.035em; line-height: 1.02; }
+  .card.card-lead p { font-size: 17px; }
+  .card.card-lead .card-link { margin-top: 0; }
+}
+@media (min-width: 641px) and (max-width: 960px) {
+  .card.card-lead .card-art { aspect-ratio: 2 / 1; }
+  .card.card-lead ~ .card:last-child { grid-column: span 6; }
+}
