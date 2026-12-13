@@ -2,7 +2,7 @@
   "cleanUrls": true,
   "headers": [
     {
-      "source": "/assets/(media|projects|play|me|brand)/(.*)",
+      "source": "/assets/(media|projects|play|me|brand|case)/(.*)",
       "headers": [
         {
           "key": "Cache-Control",

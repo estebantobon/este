@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Motion Studio, a case study · Esteban Tobón</title>
+  <meta name="description" content="How I built Motion Studio, a free skill that turns one line into a finished 60fps motion graphic with Claude.">
+  <meta name="theme-color" content="#0E0E0E">
+  <meta property="og:title" content="Motion Studio, a case study · Esteban Tobón">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://estebantobon.dev/motion-studio">
+  <meta property="og:image" content="https://estebantobon.dev/assets/case/motion-studio-og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('motion')==='off')document.documentElement.classList.add('reduce-motion')}catch(e){}</script>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/site.css?v=9">
+  <link rel="stylesheet" href="assets/css/case.css?v=1">
+  <script type="speculationrules">{"prerender":[{"where":{"href_matches":["/","/play","/me","/motion-studio"]},"eagerness":"moderate"}]}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="grain" aria-hidden="true"></div>
+
+  <nav class="nav" aria-label="Primary">
+    <ul class="nav-links">
+      <li class="nav-pill" aria-hidden="true"></li>
+      <li><a href="/">Index</a></li>
+      <li><a href="/play">Play</a></li>
+      <li><a href="/me">Me</a></li>
+    </ul>
+  </nav>
+
+  <main id="main" class="case">
+    <header class="page-hero">
+      <div class="orb orb-a" aria-hidden="true"></div>
+      <div class="wrap case-hero">
+        <div>
+          <p class="eyebrow reveal"><span class="dot"></span>&nbsp; Case study</p>
+          <h1 class="display reveal" style="--i:1;margin-top:18px">Motion<br><span class="grad-text">Studio</span></h1>
+          <p class="lead reveal" style="--i:2;margin-top:28px">A free skill that turns Claude into a motion designer. One line goes in, a finished 60fps video comes out.</p>
+          <div class="links-row reveal" style="--i:3">
+            <a class="btn btn-purple" href="https://github.com/estebantobon/motion-studio" target="_blank" rel="noopener">View on GitHub</a>
+          </div>
+          <dl class="case-facts reveal" style="--i:4">
+            <div><dt>My part</dt><dd>Concept, skill writing, design and code</dd></div>
+            <div><dt>Released</dt><dd>October 2026, version 1.0</dd></div>
+            <div><dt>License</dt><dd>MIT, free to use and remix</dd></div>
+          </dl>
+        </div>
+        <figure class="case-reel">
+          <img src="assets/media/showreel-poster.webp" alt="A bar chart building in the Motion Studio reel" width="864" height="1080" fetchpriority="high" decoding="async">
+          <video data-src="assets/media/showreel.mp4" muted loop playsinline preload="none" aria-label="The 15-second Motion Studio showreel"></video>
+        </figure>
+      </div>
+    </header>
+
+    <section class="section case-sec" aria-labelledby="c-problem">
+      <div class="wrap case-split">
+        <h2 id="c-problem" class="h2 reveal">Fast code,<br>bad video.</h2>
+        <div class="case-copy reveal">
+          <p>Ask an AI for an animation and you get code in seconds. Getting a video you'd actually post is harder, and it goes wrong in two ways.</p>
+          <p>Either it's correct and forgettable, so nobody watches. Or it's striking, but it stutters, slips off the beat or shows a product that doesn't exist, so you can't post it.</p>
+          <p>I wanted a tool that clears both bars, and that hands back a finished file instead of a list of tips.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section case-sec" aria-labelledby="c-frame">
+      <div class="wrap">
+        <div class="case-split">
+          <h2 id="c-frame" class="h2 reveal">Never look<br>at the clock.</h2>
+          <div class="case-copy reveal">
+            <p>Video renderers don't draw frames in order. They hand them out to several browser tabs at once and stitch the results together.</p>
+            <p>Most animation libraries run on a clock. Each tab catches a different moment, and the finished video jumps around. So I made one rule: every picture is worked out from its frame number and nothing else. Any tab can draw any frame, in any order, and get the same answer.</p>
+            <p>Try it both ways.</p>
+          </div>
+        </div>
+
+        <div class="demo reveal" id="demo">
+          <div class="demo-bar">
+            <div class="demo-modes" role="group" aria-label="How each frame decides what to draw">
+              <button type="button" data-mode="clock" aria-pressed="true">Read the clock</button>
+              <button type="button" data-mode="frame" aria-pressed="false">Read the frame number</button>
+            </div>
+            <p class="demo-key" aria-hidden="true"><i style="--c:#F04E23"></i><i style="--c:#A8DCFF"></i><i style="--c:#8E5CF7"></i><i style="--c:#EEEAE1"></i>Four tabs at work</p>
+          </div>
+          <div class="demo-body">
+            <canvas class="demo-grid" width="960" height="600" role="img" aria-label="Twenty-four video frames filling in out of order"></canvas>
+            <div class="demo-out">
+              <canvas width="480" height="600" role="img" aria-label="The finished video playing back"></canvas>
+              <p>Finished video</p>
+            </div>
+          </div>
+          <p class="demo-say" role="status"></p>
+        </div>
+
+        <div class="case-split case-code">
+          <div class="case-copy reveal">
+            <p>The rule sounds small, but it meant writing small adapters, because animation engines expect to run in real time. GSAP and anime.js build a paused timeline over plain data, then jump straight to the current frame. Motion lends its easing curves and springs. three.js reads the frame number and uses seeded randomness, so even particles land in the same place every time.</p>
+          </div>
+          <figure class="code reveal">
+            <pre><code><span>// GSAP builds its timeline once, paused, over plain data</span>
+const tl = gsap.timeline({ paused: true });
+build(tl, state);
+
+<span>// every render jumps straight to this frame</span>
+tl.seek(frame / fps, false);</code></pre>
+            <figcaption>From <a href="https://github.com/estebantobon/motion-studio/blob/HEAD/src/engines/gsap.ts" target="_blank" rel="noopener">engines/gsap.ts</a></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section case-sec" aria-labelledby="c-process">
+      <div class="wrap case-split">
+        <div class="case-stick">
+          <h2 id="c-process" class="h2 reveal">The hardest shot<br>goes first.</h2>
+          <p class="lead reveal" style="--i:1;margin-top:22px">Title cards prove nothing. The skill makes Claude work like a small studio, and take its biggest risk while changes are still cheap.</p>
+        </div>
+        <ol class="case-steps">
+          <li class="reveal"><h3>Brief</h3><p>Three questions at most, each with a suggested answer, so you can just say yes.</p></li>
+          <li class="reveal"><h3>Brand kit</h3><p>Colors, fonts and the logo come from your site. It's told never to redraw a logo.</p></li>
+          <li class="reveal"><h3>Shot list</h3><p>You read a plan before any code exists. Scene changes land on the bar and the big moves land on the beat.</p></li>
+          <li class="reveal on"><h3>The hardest shot</h3><p>Claude builds only the two toughest shots in a row, then shows you six stills. This is your moment to change direction.</p></li>
+          <li class="reveal"><h3>Build</h3><p>The rest is made at 60fps, using the templates as raw material.</p></li>
+          <li class="reveal"><h3>Three checks</h3><p>The file, the facts and the picture are each checked on their own. Passing one says nothing about the others.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section case-sec" aria-labelledby="c-taste">
+      <div class="wrap">
+        <div class="case-split">
+          <h2 id="c-taste" class="h2 reveal">Taste, written<br>as rules.</h2>
+          <div class="case-copy reveal"><p>“Make it punchy” means nothing to a machine. So the skill spells out what good looks like, in rules you can check on a single still.</p></div>
+        </div>
+        <dl class="case-rules">
+          <div class="reveal"><dt>60 to 75%</dt><dd>How much of the frame the subject fills at its peak. Empty frames look unfinished on a phone.</dd></div>
+          <div class="reveal"><dt>7 words</dt><dd>The most on screen at once. If you can't read it in a glance, cut something.</dd></div>
+          <div class="reveal"><dt>2 to 4 frames</dt><dd>The gap between things that move as a group, so they never move as a block.</dd></div>
+          <div class="reveal"><dt>2 to 4% grain</dt><dd>Just enough texture to stop flat color from banding.</dd></div>
+          <div class="reveal"><dt>0 made-up facts</dt><dd>Every name, number and screen has to come from the brief or the brand.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section case-sec" aria-labelledby="c-kit">
+      <div class="wrap">
+        <div class="case-split">
+          <h2 id="c-kit" class="h2 reveal">Eight places<br>to start.</h2>
+          <div class="case-copy reveal"><p>Claude gets a kit of templates to combine and restyle, each built on the engine that suits it. These stills are straight from the reel. The eighth template, LottieLayer, plays any Lottie file you give it.</p></div>
+        </div>
+      </div>
+      <ul class="strip" tabindex="0" aria-label="Templates, scroll sideways">
+        <li><img src="assets/case/kinetic.webp" alt="The word FREE filling the frame" width="720" height="900" loading="lazy" decoding="async"><b>KineticHeadline</b><span>Motion easing</span></li>
+        <li><img src="assets/case/particle.webp" alt="Orange particles gathering into a ring" width="720" height="900" loading="lazy" decoding="async"><b>ParticleForm</b><span>three.js</span></li>
+        <li><img src="assets/case/prompt.webp" alt="A prompt bar with a typed request" width="720" height="900" loading="lazy" decoding="async"><b>PromptTyping</b><span>anime.js</span></li>
+        <li><img src="assets/case/device.webp" alt="A phone frame swinging into view" width="720" height="900" loading="lazy" decoding="async"><b>DeviceShowcase</b><span>Motion springs</span></li>
+        <li><img src="assets/case/step.webp" alt="A highlighted area with a numbered instruction" width="720" height="900" loading="lazy" decoding="async"><b>StepCallout</b><span>Motion springs</span></li>
+        <li><img src="assets/case/bars.webp" alt="Four bars rising to their values" width="720" height="900" loading="lazy" decoding="async"><b>BarBuild</b><span>anime.js</span></li>
+        <li><img src="assets/case/cta.webp" alt="A button reading Get the skill, free" width="720" height="900" loading="lazy" decoding="async"><b>CtaPill</b><span>GSAP</span></li>
+      </ul>
+    </section>
+
+    <section class="section case-sec" aria-labelledby="c-limits">
+      <div class="wrap case-split">
+        <h2 id="c-limits" class="h2 reveal">What it<br>costs you.</h2>
+        <ul class="case-limits">
+          <li class="reveal"><b>Time.</b> Plan on 30 to 45 minutes a video. Most of that is rendering.</li>
+          <li class="reveal"><b>A computer.</b> Rendering needs Claude Code on your machine. In Claude.ai it can plan a video, but not reliably finish one.</li>
+          <li class="reveal"><b>A test frame.</b> 3D can fail without warning on some machines, so it renders one frame first to find out.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section cta" aria-labelledby="cta-h">
+      <div class="wrap">
+        <h2 id="cta-h" class="display reveal">It's yours<br><span class="grad-text">to use.</span></h2>
+        <div class="cta-actions reveal" style="--i:1">
+          <a class="btn btn-purple" href="https://github.com/estebantobon/motion-studio" target="_blank" rel="noopener">Get it on GitHub</a>
+          <a class="btn" href="/play">More things I've made</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <span>© <span data-year>2026</span> Esteban Tobón</span>
+      <ul>
+        <li><a href="/">Index</a></li><li><a href="/play">Play</a></li><li><a href="/me">Me</a></li>
+        <li><a class="ico-link" href="https://github.com/estebantobon" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></li>
+        <li><button class="motion-toggle" type="button" aria-pressed="false">Reduce motion</button></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="assets/js/site.js?v=9" defer></script>
+  <script src="assets/js/case.js?v=1" defer></script>
+</body>
+</html>
