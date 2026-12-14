@@ -14,7 +14,8 @@
     pill.style.transform = `translateX(${a.offsetLeft}px)`;
   };
   if (pill) {
-    moveTo(current);
+    // start on the current page instead of sliding in from the edge
+    pill.style.transition = 'none'; moveTo(current); pill.offsetWidth; pill.style.transition = '';
     links.forEach(a => {
       a.addEventListener('mouseenter', () => moveTo(a));
       a.addEventListener('focus', () => moveTo(a));

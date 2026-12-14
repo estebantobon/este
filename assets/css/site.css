@@ -604,6 +604,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .lab-wall { columns: 2; column-gap: 10px; }
   .lab-tile { margin-bottom: 10px; border-radius: 12px; }
 }
-.card-links { display: flex; align-items: baseline; gap: 8px 24px; flex-wrap: wrap; }
+.card-links { display: flex; align-items: center; gap: 0 24px; flex-wrap: wrap; margin-top: 4px; }
+.card-links .card-link { margin: 0; padding: 10px 0; }
+@media (max-width: 640px) { .footer ul { flex-wrap: wrap; gap: 0 22px; } .footer li a, .footer li button { display: inline-flex; align-items: center; min-height: 44px; } }
 .card-more { position: relative; z-index: 3; padding: 10px 0; font-size: 15px; font-weight: 500; color: var(--fg); }
 .card-more:hover { text-decoration: underline; text-underline-offset: 4px; }
