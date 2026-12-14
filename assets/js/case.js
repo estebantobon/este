@@ -2,11 +2,15 @@
 (() => {
   const reduced = document.documentElement.classList.contains('reduce-motion');
 
-  /* ---- Reel: loads and plays only while it can be seen ---- */
-  const reel = document.querySelector('.case-reel video');
-  if (reel && !reduced) new IntersectionObserver(([e]) => {
-    if (e.isIntersecting) { if (!reel.src) reel.src = reel.dataset.src; reel.play().catch(() => {}); } else reel.pause();
-  }, { threshold: 0.2 }).observe(reel);
+  /* ---- Reels: each loads and plays only while it can be seen ---- */
+  const reel = document.querySelector('.case-hero .case-reel video');
+  document.querySelectorAll('.case-reel video').forEach(v => {
+    // with motion turned off a finished film still needs a way to be watched
+    if (reduced) { if ('controls' in v.dataset) { v.poster = v.previousElementSibling.src; v.controls = true; v.src = v.dataset.src; } return; }
+    new IntersectionObserver(seen => {
+      if (seen[seen.length - 1].isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause();
+    }, { threshold: 0.2 }).observe(v);
+  });
 
   /* ---- Anatomy: effort drives the heart. The clip holds four beats in 112 frames at 30fps. ---- */
   const effort = document.querySelector('.effort');
